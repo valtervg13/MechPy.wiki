@@ -9,16 +9,16 @@
 
 # ComponentDesign
 ## Explicações
-
-
-
-
-
-
-
-
-
-
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
 ## Gears
 O modulo gears é resposavel por...
 > 
