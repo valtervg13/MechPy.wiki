@@ -1,6 +1,7 @@
 # Modulos
 * ComponentDesign
-    * [Gears](https://github.com/valtervg13/MechPy/wiki/Referencias-da-API/_edit)
+    * [Gears](https://github.com/valtervg13/MechPy/wiki/Referencias-da-API)
+)
     * Screws
     * Shafts
 * Dynamic
