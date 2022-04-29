@@ -1,6 +1,6 @@
 # Modulos
 * ComponentDesign
-    * Gears
+    * [Gears](https://github.com/valtervg13/MechPy/wiki/Referencias-da-API/_edit)
     * Screws
     * Shafts
 * Dynamic
@@ -9,6 +9,16 @@
 
 # ComponentDesign
 ## Explicações
+
+
+
+
+
+
+
+
+
+
 ## Gears
 O modulo gears é resposavel por...
 > 
