@@ -1,10 +1,13 @@
 # Modulos
 * ComponentDesign
-    * [Gears](https://github.com/valtervg13/MechPy/wiki/Referencias-da-API)
+    * Gears
     * Screws
     * Shafts
 * Dynamic
+    * Fatigue
 * Static
+    * Loads
+    * Stress
 * Units
 
 # ComponentDesign
