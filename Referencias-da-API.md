@@ -1985,5 +1985,8 @@ O modulo Shafts é responsavel por...
             sig_m = n/S_y-sig_a
             
             return sig_m
-# 
+#Static
+o modulo Static é responsavel por...
+## Explicações
+##  
 
