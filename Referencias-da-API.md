@@ -101,9 +101,8 @@ O modulo gears é resposavel por...
     """
     phi = np.deg2rad(phi)
     return mt.ceil((2*k/((1+2*m)*np.sin(phi)**2))*(m+np.sqrt(m**2+(1+2*m)*np.sin(phi)**2)))
-> 
 
->> class SpurAGMA():
+> class SpurAGMA():
     """
     Modela engrenagens cilíndricas de dentes retos e helicoidais conforme 
     metodologia da AGMA.
@@ -191,7 +190,7 @@ O modulo gears é resposavel por...
 
 
         """
-    def __init__(self,F,P_t,N_p,N_g,
+> > def __init__(self,F,P_t,N_p,N_g,
                  poisson_p,poisson_g,E_p,E_g,
                  Q_v, n_p, n_g, N_cyc,
                  H_Bp,H_Bg,
