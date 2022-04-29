@@ -1275,3 +1275,5 @@ O modulo gears é resposavel por...
         
         
         return params_dict
+## Screws
+### Explicações
