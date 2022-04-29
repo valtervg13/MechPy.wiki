@@ -1613,3 +1613,50 @@ O modulo Shafts é responsavel por...
         return sig_VMa,sig_VMm,tension_state_a,tension_state_m
     else:
         return sig_VMa,sig_VMm
+> def fatigue_nf(K_f,K_fs,T_a,T_m,M_a,M_m,d,S_y,S_ut,S_e,criteria = 'gerber',full_output = True): #Shigley Ch. 7-4 eq. 7-7 a 7-13 
+    
+    if full_output == True:
+        sig_a,sig_m,tension_state_a,tension_state_m = tensao_vm(K_f,K_fs,M_a,M_m,T_a,T_m,d,full_output=True)
+        
+    else:
+        sig_a,sig_m,tension_state_a,tension_state_m = tensao_vm(K_f,K_fs,M_a,M_m,T_a,T_m,d,full_output=True) 
+    
+    crit_dic = {"goodman" : fatigue.goodman_mod(S_ut = S_ut, S_e = S_e, mode ='n', sig_a = sig_a, sig_m = sig_m),
+                "gerber" : fatigue.gerber(sig_a = sig_a, sig_m = sig_m, S_e = S_e, S_ut = S_ut),
+                "asme" : fatigue.ASME(sig_a = sig_a, sig_m = sig_m, S_e = S_e, S_y = S_y),
+                "soderberg" : fatigue.soderberg(S_y = S_y,S_e = S_e, mode='n', sig_a = sig_a, sig_m = sig_m)}
+    
+    sig_max = np.sqrt((tension_state_a[0]+tension_state_m[0])**2+3*(tension_state_a[1]+tension_state_m[1])**2)
+    n_y = S_y/sig_max #Shigley Ch. 7-4 eq. 7-16 
+    
+    if full_output == True:
+        return {"n_f":crit_dic.get(criteria.lower()),'n_yeld' : n_y,
+                'sig_vm_a' : sig_a, 'sig_vm_m' : sig_m, 'sig_vm_max' : sig_max,
+                'sig_a, tau_a' : tension_state_a, 'sig_m, tau_m' : tension_state_m}
+    else:
+        return crit_dic.get(criteria.lower()),n_y
+> def fatigue_d(K_f,K_fs,T_a,T_m,M_a,M_m,n,S_y,S_ut,S_e,criteria = 'gerber',full_output = True):
+    
+    crit_dic = {"goodman" : ((16*n/np.pi)*((1/S_e)*((4*(K_f*M_a)**2+3*(K_fs*T_a)**2))**0.5
+                                    +(1/S_ut)*(4*(K_f*M_m)**2+3*(K_f*T_m)**2)**0.5))**(1/3),
+                
+                "gerber" : (((8*n*np.sqrt(4*(K_f*M_a)**2+3*(K_fs*T_a)**2))/(np.pi*S_e))*
+                            ( 1 + (1+((2*np.sqrt(4*(K_f*M_m)**2+3*(K_fs*T_m)**2)*S_e)/
+                                      (np.sqrt(4*(K_f*M_a)**2+3*(K_fs*T_a)**2)*S_ut)
+                                      )**2
+                                   )**0.5
+                             )
+                            )**(1/3),                    
+                
+                "asme" : ((16*n/np.pi)*(4*(K_f*M_a/S_e)**2+3*(K_fs*T_a/S_e)**2
+                                        +4*(K_f*M_m/S_y)**2+3*(K_fs*T_m/S_y)**2)**0.5
+                          )**(1/3),
+                
+                "soderberg" : ((16*n/np.pi)*((1/S_e)*(4*(K_f*M_a)**2+3*(K_fs*T_a)**2)**0.5
+                                    +(1/S_y)*(4*(K_f*M_m)**2+3*(K_fs*T_m)**2)**0.5)
+                               )**(1/3)
+                }
+    
+
+    return crit_dic.get(criteria.lower())
+
