@@ -1,7 +1,7 @@
 # Modulos
 * ComponentDesign
     * Gears
-    * [Screws]
+    * Screws
     * Shafts
 * Dynamic
     * Fatigue
