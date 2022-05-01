@@ -14,7 +14,9 @@
 ## Explicações
 ## Gears
 O modulo gears é resposavel por...
-### class SpurAGMA(self,F,P_t,N_p,N_g,
+### classe SpurAGMA
+
+        SpurAGMA(self,F,P_t,N_p,N_g,
                  poisson_p,poisson_g,E_p,E_g,
                  Q_v, n_p, n_g, N_cyc,
                  H_Bp,H_Bg,
@@ -25,7 +27,8 @@ O modulo gears é resposavel por...
                  coroamento = False, detrimento_superficie = False, 
                  engrenamento = 'aberto',montagem_ajustada=False,tratamento = 'None',
                  fonte_potencia = 'uniforme', choque_maquina = 'uniforme',
-                 trust = 99.99, temperatura = 20):    """
+                 trust = 99.99, temperatura = 20):
+
 Modela engrenagens cilíndricas de dentes retos e helicoidais conforme 
 metodologia da AGMA.
 
@@ -108,22 +111,22 @@ metodologia da AGMA.
     * **temperatura** : float, optional
         Temperatura de operação em °C. The default is 20.
 
-        """
-### metodo SpurAGMA.bending_stress_p(self,W_t):
-        """
-        Tensão de flexão no pinhão
 
-        Parameters
-        ----------
-        W_t : float
+### metodo SpurAGMA.bending_stress_p
+     SpurAGMA.bending_stress_p(self,W_t)
+
+Tensão de flexão no pinhão
+
+* **Parameters**
+    * **W_t** : float
             Carga transversal em N.
 
-        Returns
-        -------
-        sigma : float
+* **Returns**
+
+    * **sigma** : float
             Tensão em Pa.
 
-        """
+
 
 > > def contact_stress_p(self,W_t):
         """
@@ -744,6 +747,12 @@ O modulo Screws é responsavel por...
                      )
 
         return S
+
+
+
+***
+
+
 ## Shafts
 O modulo Shafts é responsavel por...
 > def pitch_min_d(theta_max,L,E,F_H=[(0,0)],F_V=[(0,0)],M_H=[(0,0)],M_V=[(0,0)],FS=1,placement=1):
