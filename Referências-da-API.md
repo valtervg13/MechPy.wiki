@@ -1,5 +1,5 @@
 # Modulos
-* [[ComponentDesign|Referências da API|metodo SpurAGMA.bending_stress_p]]
+* ComponentDesign
     * Gears
     * Screws
     * Shafts
@@ -111,7 +111,7 @@ metodologia da AGMA.
     * **temperatura** : float, optional
         Temperatura de operação em °C. The default is 20.
 
-### metodo SpurAGMA.bending_stress_g
+**Metodo SpurAGMA.bending_stress_g**
      SpurAGMA.bending_stress_g(self,W_t):
         
 Tensão de flexão na coroa
@@ -127,7 +127,7 @@ Tensão de flexão na coroa
 
 
 
-### metodo SpurAGMA.bending_stress_p
+**Metodo SpurAGMA.bending_stress_p**
      SpurAGMA.bending_stress_p(self,W_t)
 
 Tensão de flexão no pinhão
@@ -142,7 +142,7 @@ Tensão de flexão no pinhão
             Tensão em Pa.
 
 
-### metodo SpurAGMA.contact_stress_p
+**Metodo SpurAGMA.contact_stress_p**
      SpurAGMA.contact_stress_p(self,W_t):
         
 Tensão de contato no pinhão
@@ -156,74 +156,90 @@ Tensão de contato no pinhão
     * **sigma** : float
             Tensão em Pa.
 
+**Metodo SpurAGMA.max_bending_g**
+     SpurAGMA.max_bending_g(self,S_t,S_F):
 
-> > def max_bending_p(self,S_t,S_F):
-        """
-        Máxima tensão de flexão admissível no pinhão
+Máxima tensão de flexão na coroa
 
-        Parameters
+* **Parameters**
         ----------
-        S_t : float
+    * **S_t** : float
             Limite de resistência à flexão.
-        S_F :float
+    * **S_F** :float
             Fator de segurança.
 
-        Returns
+* ** Returns**
         -------
-        max_sigma : float
+    * * max_sigma : float
                 Tensão em Pa.
 
-        """
-        Y_N = self.Y_N['pinnion']
-        K_T = self.K_T
-        K_r = self.K_r
-        max_sigma = (S_t/S_F)*Y_N/(K_T*K_r)
-        return max_sigma
-> > def max_contact_p(self,S_c,S_F):
-        """
-        Máxima tensão de contato admissível no pinhão
+**Metodo SpurAGMA.max_bending_p**
+     SpurAGMA.max_bending_p(self,S_t,S_F):
 
-        Parameters
+Máxima tensão de flexão admissível no pinhão
+
+* **Parameters**
+     
+    * **S_t** : float
+            Limite de resistência à flexão.
+    * **S_F** : float
+            Fator de segurança.
+
+* **Returns**
+        -------
+    * **max_sigma** : float
+                Tensão em Pa.
+
+**Metodo SpurAGMA.max_contact_g**
+      SpurAGMA.max_contact_g(self,S_c,S_F):
+    
+Máxima tensão de contato admissível na coroa
+
+* **Parameters**
         ----------
-        S_t : float
+    * **S_t** : float
             Limite de resistência ao contato.
-        S_F :float
+    * **S_F** : float
             Fator de segurança.
 
-        Returns
+* **Returns**
         -------
-        max_sigma : float
+    * **max_sigma** : float
                 Tensão em Pa.
 
-        """
-        Z_N = self.Z_N
-        C_H = 1
-        K_T = self.K_T
-        K_r = self.K_r
-        max_sigma = (S_c/S_F)*(Z_N*C_H)/(K_T*K_r)
-        return max_sigma
+
+**Metodo SpurAGMA.max_contact_p**
+         SpurAGMA.max_contact_p(self,S_c,S_F):
+
+Máxima tensão de contato admissível no pinhão
+
+* **Parameters**
+        ----------
+    * **S_t** : float
+            Limite de resistência ao contato.
+    * **S_F** :float
+            Fator de segurança.
+
+* **Returns**
+        -------
+    * **max_sigma** : float
+                Tensão em Pa.
+
 > > def safety_bending_p(self,S_t,W_t):
         """
 
         Parameters
         ----------
-        S_t : Float
+    * **S_t** : Float
             Tensão máxima de flexão admissível em MPa.
-        W_t : float
+    * **W_t** : float
             Carga transversal no dente em N.
 
-        Returns
+* **Returns**
         -------
-        S_F : float
+    * **S_F** : float
             Fator de Segurança a Flexão do Pinhão.
 
-        """
-        Y_N = self.Y_N['pinnion']
-        K_T = self.K_T
-        K_r = self.K_r
-        sigma = self.bending_stress_p(W_t)
-        S_F = ((S_t*Y_N)/(K_T*K_r))/sigma
-        return S_F
 > > def safety_contact_p(self,S_c,W_t):
         """
         
