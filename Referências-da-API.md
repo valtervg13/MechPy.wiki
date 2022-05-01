@@ -156,19 +156,7 @@ Tensão de contato no pinhão
     * **sigma** : float
             Tensão em Pa.
 
-        """
-        K_0 = self.K_0
-        K_v = self.K_v['pinnion']
-        K_s =  self.K_s['pinnion']
-        P = self.P
-        F = self.F
-        K_m =self.K_m
-        C_p = self.C_p
-        C_f = self.C_f
-        r_p = self.r_n/P
-        I =self.I
-        sigma = C_p*(W_t*K_0*K_v*K_s*(K_m/(2*r_p*F))*(C_f/I))**0.5
-        return sigma
+
 > > def max_bending_p(self,S_t,S_F):
         """
         Máxima tensão de flexão admissível no pinhão
@@ -637,29 +625,7 @@ O modulo Screws é responsavel por...
             coeficiente de atrito.
     
         """
-        self.thread = thread
-        
-        thread_type = get_thread(self.thread)    
-        self.alpha = np.deg2rad(alpha_table[thread_type])
-        
-        
-        self.F = F
-        
-        self.p = p
-        
-        self.nt = nt
-        
-        self.l = self.p*self.nt
-        
-        self.dm = dm
-        self.dr = dm-p/2
-        self.dext = dm+p/2
-        
-        self.f = f
-        
-        self.dc = dc
-        
-        self.fc = fc
+
 > > def nofriction(self):
         """
         Calcula o torque sem fricção no parafuso.
