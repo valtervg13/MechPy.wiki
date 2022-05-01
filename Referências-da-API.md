@@ -1,5 +1,5 @@
 # Modulos
-* [[ComponentDesign|Referências da API|ComponentDesign]]
+* [[ComponentDesign|Referências da API|metodo SpurAGMA.bending_stress_p]]
     * Gears
     * Screws
     * Shafts
