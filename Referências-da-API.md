@@ -111,6 +111,21 @@ metodologia da AGMA.
     * **temperatura** : float, optional
         Temperatura de operação em °C. The default is 20.
 
+### metodo SpurAGMA.bending_stress_g
+     SpurAGMA.bending_stress_g(self,W_t):
+        
+Tensão de flexão na coroa
+
+* **Parameters**
+        ----------
+    * **W_t** : float
+            Carga transversal em N.
+* **Returns**
+        -------
+    * **sigma** : float
+            Tensão em Pa.
+
+
 
 ### metodo SpurAGMA.bending_stress_p
      SpurAGMA.bending_stress_p(self,W_t)
@@ -127,19 +142,18 @@ Tensão de flexão no pinhão
             Tensão em Pa.
 
 
+### metodo SpurAGMA.contact_stress_p
+     SpurAGMA.contact_stress_p(self,W_t):
+        
+Tensão de contato no pinhão
 
-> > def contact_stress_p(self,W_t):
-        """
-        Tensão de contato no pinhão
-
-        Parameters
-        ----------
-        W_t : float
+* **Parameters**
+    * **W_t** : float
             Carga transversal em N.
 
-        Returns
+* **Returns**
         -------
-        sigma : float
+    * **sigma** : float
             Tensão em Pa.
 
         """
