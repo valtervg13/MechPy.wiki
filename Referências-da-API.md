@@ -1,6 +1,6 @@
 # Modulos
 * ComponentDesign
-    * Gears
+    * [[Gears|Referências da API#Gears]]
     * Screws
     * Shafts
 * Dynamic
