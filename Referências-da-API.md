@@ -112,6 +112,7 @@ metodologia da AGMA.
         Temperatura de operação em °C. The default is 20.
 
 **Metodo SpurAGMA.bending_stress_g**
+
         SpurAGMA.bending_stress_g(self,W_t):
         
 Tensão de flexão na coroa
@@ -128,6 +129,7 @@ Tensão de flexão na coroa
 
 
 **Metodo SpurAGMA.bending_stress_p**
+
          SpurAGMA.bending_stress_p(self,W_t)
 
 Tensão de flexão no pinhão
@@ -143,6 +145,7 @@ Tensão de flexão no pinhão
 
 
 **Metodo SpurAGMA.contact_stress_p**
+
          SpurAGMA.contact_stress_p(self,W_t):
         
 Tensão de contato no pinhão
@@ -157,6 +160,7 @@ Tensão de contato no pinhão
             Tensão em Pa.
 
 **Metodo SpurAGMA.max_bending_g**
+
          SpurAGMA.max_bending_g(self,S_t,S_F):
 
 Máxima tensão de flexão na coroa
@@ -174,6 +178,7 @@ Máxima tensão de flexão na coroa
                 Tensão em Pa.
 
 **Metodo SpurAGMA.max_bending_p**
+
          SpurAGMA.max_bending_p(self,S_t,S_F):
 
 Máxima tensão de flexão admissível no pinhão
@@ -191,6 +196,7 @@ Máxima tensão de flexão admissível no pinhão
                 Tensão em Pa.
 
 **Metodo SpurAGMA.max_contact_g**
+
           SpurAGMA.max_contact_g(self,S_c,S_F):
     
 Máxima tensão de contato admissível na coroa
@@ -209,6 +215,7 @@ Máxima tensão de contato admissível na coroa
 
 
 **Metodo SpurAGMA.max_contact_p**
+
              SpurAGMA.max_contact_p(self,S_c,S_F):
 
 Máxima tensão de contato admissível no pinhão
@@ -226,7 +233,8 @@ Máxima tensão de contato admissível no pinhão
                 Tensão em Pa.
 
 **Método SpurAGMA.safety_bending_p**
-        safety_bending_p(self,S_t,W_t)
+
+            safety_bending_p(self,S_t,W_t)
 
 Faotr de segurança contra flexão do pinhão.
 
