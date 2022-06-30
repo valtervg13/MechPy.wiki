@@ -1,10 +1,10 @@
 # Modulos
-* ComponentDesign
+* [[ComponentDesign|Referências da API#ComponentDesign]]
     * [[Gears|Referências da API#Gears]]
-    * Screws
-    * Shafts
+    * [[Screws|Referências da API#Screws]]
+    * [[Shafts|Referências da API#Shafts]]
 * Dynamic
-    * Fatigue
+    * [[Fatigue|Referências da API#Fatigue]]
 * Static
     * Loads
     * Stress
