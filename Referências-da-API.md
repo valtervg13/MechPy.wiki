@@ -236,7 +236,7 @@ Máxima tensão de contato admissível no pinhão
 
             safety_bending_p(self,S_t,W_t)
 
-Faotr de segurança contra flexão do pinhão.
+Fator de segurança contra flexão do pinhão.
 
 * **Parameters**
 
@@ -250,96 +250,27 @@ Faotr de segurança contra flexão do pinhão.
     * **S_F** : float
             Fator de Segurança a Flexão do Pinhão.
 
-> > def safety_contact_p(self,S_c,W_t):
-        """
-        
+**Método SpurAGMA.safety_contact_p**
 
-        Parameters
-        ----------
-        S_c : Float
+        safety_contact_p(self,S_c,W_t)
+
+Fator de segurança contra flexão do pinhão.
+
+* **Parameters**
+
+        * **S_c** : Float
             Tensão máxima de contato admissível em MPa.
-        W_t : float
+        * **W_t** : float
             Carga transversal no dente em N.
 
-        Returns
+        * **Returns**
         -------
         S_F : float
             Fator de Segurança ao Contato do Pinhão.
 
-        """
-        Z_N = self.Z_N
-        C_H = 1
-        K_T = self.K_T
-        K_r = self.K_r
-        sigma_c = self.contact_stress_p(W_t)
-        S_F = ((S_c*Z_N*C_H)/(K_T*K_r))/sigma_c
-        return S_F
+
 > > def report_agma(self,precision=2,latex=False):
-        params_dict = {'Parâmetros':['J',
-                                     'I',
-                                     's_f',
-                                     'h_f',
-                                     'Y',
-                                     'K_s',
-                                     'K_v',
-                                     'K_0',
-                                     'K_m',
-                                     'C_p',
-                                     'C_f',
-                                     'K_T',
-                                     'K_r',
-                                     'C_H',
-                                     'Z_N',
-                                     'Y_l',
-                                     'K_B'],
-                       'Pinhão':[f'{self.J["pinnion"]:.{precision}f}',
-                                f'{self.I:.{precision}f}',
-                                f'{self.s_f["pinnion"]:.{precision}f}',
-                                f'{self.h_f["pinnion"]:.{precision}f}',
-                                f'{self.Y["pinnion"]:.{precision}f}',
-                                f'{self.K_s["pinnion"]:.{precision}f}',
-                                f'{self.K_v["pinnion"]:.{precision}f}',
-                                f'{self.K_0:.{precision}f}',
-                                f'{self.K_m:.{precision}f}',
-                                f'{self.C_p:.{precision}f}',
-                                f'{self.C_f:.{precision}f}',
-                                f'{self.K_T:.{precision}f}',
-                                f'{self.K_r:.{precision}f}',
-                                f'{self.C_H:.{precision}f}',
-                                f'{self.Z_N:.{precision}f}',
-                                f'{self.Y_lewis["pinnion"]:.{precision}f}',
-                                f'{self.K_B:.{precision}f}'],
-                       'Coroa':[f'{self.J["gear"]:.{precision}f}',
-                                f'{self.I:.{precision}f}',
-                                f'{self.s_f["gear"]:.{precision}f}',
-                                f'{self.h_f["gear"]:.{precision}f}',
-                                f'{self.Y["gear"]:.{precision}f}',
-                                f'{self.K_s["gear"]:.{precision}f}',
-                                f'{self.K_v["gear"]:.{precision}f}',
-                                f'{self.K_0:.{precision}f}',
-                                f'{self.K_m:.{precision}f}',
-                                f'{self.C_p:.{precision}f}',
-                                f'{self.C_f:.{precision}f}',
-                                f'{self.K_T:.{precision}f}',
-                                f'{self.K_r:.{precision}f}',
-                                f'{self.C_H:.{precision}f}',
-                                f'{self.Z_N:.{precision}f}',
-                                f'{self.Y_lewis["gear"]:.{precision}f}',
-                                f'{self.K_B:.{precision}f}'],
-                       }
-        
-        params_dt = pd.DataFrame.from_dict(params_dict)
-        
-        if latex:
-            return params_dt.to_latex(index=False,
-                                      formatters={'Parâmetros':lambda x: f'${x}$',
-                                                  'Pinhão': lambda x: f'{x.replace(".",",")}',
-                                                  'Coroa': lambda x: f'{x.replace(".",",")}'
-                                                  },
-                                      escape=False)
-        
-        else:
-            return params_dt
+ 
 > > def report_stress(self,S_t,S_c,W_t,precision=2,latex=False):
         """
         
@@ -362,79 +293,9 @@ Faotr de segurança contra flexão do pinhão.
         params_dt: DataFrame or String
             Dataframe com os dados das tensões.
 
-        """
-        
-        sig_Bp = f'{self.bending_stress_p(W_t):.{precision}f}'
-        sig_Bg = f'{self.bending_stress_g(W_t):.{precision}f}'
-        FS_Bp = f'{self.safety_bending_p(S_t, W_t):.{precision}f}'
-        FS_Bg = f'{self.safety_bending_g(S_t, W_t):.{precision}f}'
-        
-        sig_Cp = f'{self.contact_stress_p(W_t):.{precision}f}'
-        sig_Cg = f'{self.contact_stress_g(W_t):.{precision}f}'
-        FS_Cp = f'{self.safety_contact_p(S_c, W_t):.{precision}f}'
-        FS_Cg = f'{self.safety_contact_g(S_c, W_t):.{precision}f}'
-
-        params_dict = {'Parâmetros': ['sigma_B [MPa]',
-                                      'sigma_C [MPa]',
-                                      'FS_B',
-                                      'FS_C'],
-                       'Pinhão': [sig_Bp,
-                                  sig_Cp,
-                                  FS_Bp,
-                                  FS_Cp],
-                       'Coroa': [sig_Bg,
-                                 sig_Cg,
-                                 FS_Bg,
-                                 FS_Cg]
-                       }
-        
-        params_dt = pd.DataFrame.from_dict(params_dict)
-        
-        if latex:
-            return params_dt.to_latex(index=False,
-                                      formatters={'Parâmetros':lambda x: f'${x}$'.replace('sigma','\sigma'),
-                                                  'Pinhão': lambda x: f'{x.replace(".",",")}',
-                                                  'Coroa': lambda x: f'{x.replace(".",",")}'
-                                                  },
-                                      escape=False)
-        
-        else:
-            return params_dt
+  
 > > def report_dims(self,precision=2,latex=False):
-        m = 1/self.P
-        N_p = self.N_p
-        N_g = self.N_g
-        d_p = N_p*m
-        d_g = N_g*m
-        F = self.F
-        
-        dims_dict = {'Dimensões':['N',
-                                  'd [mm]',
-                                  'm [mm]',
-                                  'F [mm]'],
-                     'Pinhão': [f'{N_p:.0f}',
-                                f'{d_p:.{precision}f}',
-                                f'{m:.{precision}f}',
-                                f'{F:.{precision}f}'],
-                     'Coroa': [f'{N_g:.0f}',
-                               f'{d_g:.{precision}f}',
-                               f'{m:.{precision}f}',
-                               f'{F:.{precision}f}'],
-                     }
-        
-        
-        dims_dt = pd.DataFrame.from_dict(dims_dict)
-        
-        if latex:
-            return dims_dt.to_latex(index=False,
-                                    formatters={'Dimensões':lambda x: f'${x}$',
-                                                 'Pinhão': lambda x: f'{x.replace(".",",")}',
-                                                 'Coroa': lambda x: f'{x.replace(".",",")}'
-                                                  },
-                                    escape=False)
-        
-        else:
-            return dims_dt
+
 > class WormAGMA():
 > > def __init__(self,
                  nw:float,
@@ -482,70 +343,7 @@ Faotr de segurança contra flexão do pinhão.
             -------
             None.
     
-        """
-        
-        self.dw,self.dc,self.px,self.C = map(lambda x : m2ft(x,metric_unit='mm',imperial_unit='in'),
-                                             [dw,dc,px,(dw+dc)/2]
-                                             )
-        
-        self.nw = rad_velocity(nw,input_unit='RPM',output_unit='rad/s')
-        self.lambd=np.deg2rad(lambd)
-        
-        self.Nw = Nw
-        self.Nc = Nc
-        self.mG = Nc/Nw 
-        
-        self.Pn = self.Nc/self.dc
-        self.Pt = self.Pn*np.cos(self.lambd)
-        
-        a = threadkwargs.pop('a',0.3183*self.px)
-        b = threadkwargs.pop('b',0.3683*self.px)
-        c = threadkwargs.pop('c',b-a)
-
-        do = self.dw+2*a
-        
-        "Largura de Face da Coroa"
-        self.Fc = (1.125*np.sqrt((do+2*c)**2-(do-4*a)**2) if px < 0.160
-                   else 2/3*self.dw)
-        #Não exceder valor máximo:
-        if self.Fc > 0.67*self.dc:
-            self.Fc = 0.67*self.dc
-        
-        "Velocidade tangencial"
-        self.Vs = 60*(np.pi*self.nw*self.dw/(12*np.cos(self.lambd))) #ft/min
-        
-        "Fator dos Materiais"
-        if self.dc <= 3:
-            Cs = 720+10.37*self.C**3
-        elif casting_method.lower() == 'molde' or 'mold':
-            Cs = (1000 if self.dc <= 2.5
-                  else 1190 - 477*np.log10(self.dc)
-                  )
-        elif casting_method.lower() == 'resfriamento' or 'cooled':
-            Cs = (1000 if self.dc <= 8
-                  else 1412 - 456*np.log10(self.dc)
-                  )
-        elif casting_method.replace('í','i').lower() == 'centrifugo' or 'centrifugal':
-            Cs = (1000 if self.dc <= 25
-                  else 1251 - 180*np.log10(self.dc)
-                  )
-            
-        self.Cs = Cs
-        
-        "Fator de correção de razão"
-        if self.mG < 3:
-            print('A razão de engrenamento Nc/Nw deve ser maior que 3. Recebido: {mG:.1f}')
-        
-        
-        self.Cm = (0.02*np.sqrt(-self.mG**2+40*self.mG-76) + 0.46 if 3 < self.mG <= 20
-                   else 0.0107*np.sqrt(-self.mG**2+56*self.mG+5145) if 20 < self.mG <= 76
-                   else 1.1483-0.00658*self.mG)
-        
-        "Fator de velocidade"
-        self.Cv = (0.659*np.exp(-0.0011*self.Vs) if self.Vs < 700
-                   else 13.31*self.Vs**(-0.571) if 700 <= self.Vs < 3000
-                   else 65.52*self.Vs**(-0.774)
-                   )
+    
 > > def Wadm(self,E=303,unit='N',FS=1.5):
         """
         Calcula a força tangencial admissível no dente da coroa (componente mais crítico)
@@ -570,19 +368,7 @@ Faotr de segurança contra flexão do pinhão.
         float
             Força tangecial admissível na unidade específicada.
 
-        """
-        E_bronze = 303 #Mpa, modulo de elasticidade de uma liga de bronze-almínimo, utilizada no calculo da AGMA
-        E_ratio = E/(E_bronze*FS)
-        
-        W = self.Cs*(self.dc**0.8)*self.Fc*self.Cm*self.Cv*E_ratio
-        
-        
-
-        if unit == 'lbf':
-            return W
-        
-        else:
-            return lbf2N(W,metric_unit=unit)
+     
 > > def get_params(self):
         """
         Gera dicionário com os parâmetros de correção do método AGMA.
