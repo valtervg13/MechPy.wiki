@@ -225,11 +225,13 @@ Máxima tensão de contato admissível no pinhão
     * **max_sigma** : float
                 Tensão em Pa.
 
-> > def safety_bending_p(self,S_t,W_t):
-        """
+**Método SpurAGMA.safety_bending_p**
+        safety_bending_p(self,S_t,W_t)
 
-        Parameters
-        ----------
+Faotr de segurança contra flexão do pinhão.
+
+* **Parameters**
+
     * **S_t** : Float
             Tensão máxima de flexão admissível em MPa.
     * **W_t** : float
